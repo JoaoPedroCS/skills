@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Design deep modules with small interfaces, clean seams, and testable adapters. Only use when explicitly invoked by the user.
+description: Only use when explicitly invoked by the user or cited by name. Design deep modules with small interfaces, clean seams, and testable adapters.
 ---
 
 # Codebase Design

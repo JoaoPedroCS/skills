@@ -1,6 +1,6 @@
 ---
 name: writing-guidelines
-description: Review documentation files for clarity, structure, voice, and technical accuracy against writing guidelines. Only use when explicitly invoked by the user.
+description: Only use when explicitly invoked by the user or cited by name. Review documentation files for clarity, structure, voice, and technical accuracy against writing guidelines.
 ---
 
 # Writing Guidelines

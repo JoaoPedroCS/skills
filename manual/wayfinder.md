@@ -1,6 +1,6 @@
 ---
 name: wayfinder
-description: Chart an unclear multi-session effort as a shared issue-tracker map and resolve decision tickets one at a time. Only use when explicitly invoked by the user.
+description: Only use when explicitly invoked by the user or cited by name. Chart an unclear multi-session effort as a shared issue-tracker map and resolve decision tickets one at a time.
 ---
 
 A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.

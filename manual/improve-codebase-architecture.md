@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Surface architectural friction and propose deepening refactors that turn shallow modules into deep, testable ones. Only use when explicitly invoked by the user.
+description: Only use when explicitly invoked by the user or cited by name. Surface architectural friction and propose deepening refactors that turn shallow modules into deep, testable ones.
 ---
 
 # Improve Codebase Architecture
