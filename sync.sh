@@ -64,14 +64,18 @@ sync_skills_dir() {
     link_path "$skill_dir" "$dst/$name"
   done < <(find "$REPO_DIR/skills" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
 
-  local manual_file
+  local manual_file target
   while IFS= read -r manual_file; do
     name="$(basename "$manual_file" .md)"
     if [ -L "$dst/$name" ]; then
       rm -f "$dst/$name"
     fi
     mkdir -p "$dst/$name"
-    link_path "$manual_file" "$dst/$name/SKILL.md"
+    target="$dst/$name/SKILL.md"
+    rm -f "$target"
+    cp "$manual_file" "$target"
+    chmod 644 "$target"
+    echo "Copied $target <- $manual_file"
   done < <(find "$REPO_DIR/manual" -maxdepth 1 -type f -name '*.md' | LC_ALL=C sort)
 }
 

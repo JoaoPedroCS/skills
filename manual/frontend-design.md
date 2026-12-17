@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Design distinctive, opinionated web frontends grounded in the subject matter rather than templated defaults. Explicit-only: only use when explicitly invoked by the user.
+description: Design distinctive, opinionated web frontends grounded in the subject matter rather than templated defaults. Only use when explicitly invoked by the user.
 ---
 
 # Frontend Design
