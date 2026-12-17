@@ -1,3 +1,8 @@
+---
+name: init-repo
+description: Bootstrap a repository with docs/workflow/ and a lean root AGENTS.md for the six-stage workflow. Explicit-only: only use when explicitly invoked by the user.
+---
+
 # Init Repo
 
 Bootstrap a project repository for the global `Define -> Plan -> Build -> Verify -> Review -> Ship` workflow without auto-loading workflow docs on every session.

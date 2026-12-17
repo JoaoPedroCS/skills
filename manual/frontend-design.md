@@ -1,3 +1,8 @@
+---
+name: frontend-design
+description: Design distinctive, opinionated web frontends grounded in the subject matter rather than templated defaults. Explicit-only: only use when explicitly invoked by the user.
+---
+
 # Frontend Design
 
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.

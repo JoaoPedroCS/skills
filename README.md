@@ -6,7 +6,7 @@ A 3-layer agent-skills repository designed for low baseline token spend, strict 
 
 1. **Layer 1 (`always-on/` -> `AGENTS.md`):** Modular passive rules compiled into one flat, under-90-line `AGENTS.md` (direct communication, coding defaults, and the 6-stage map).
 2. **Layer 2 (`skills/`):** Six flat Depth-1 stage skills (`SKILL.md`) with mutually exclusive trigger descriptions and on-demand `references/*.md` loaded only when needed.
-3. **Layer 3 (`manual/`):** Unindexed, explicit-only guides that cost 0 baseline tokens until referenced by path.
+3. **Layer 3 (`manual/`):** Explicit-only guides with YAML frontmatter, exposed by `sync.sh` as `<name>/SKILL.md` entries under `~/.agents/skills` so they appear in `$` skill pickers without auto-triggering.
 
 ## Six-Stage Loop
 
@@ -24,7 +24,7 @@ A 3-layer agent-skills repository designed for low baseline token spend, strict 
 ### Local global wiring (all CLIs)
 Run `./sync.sh` to compile `AGENTS.md` from `always-on/*.md` and wire global symlinks:
 - `AGENTS.md` -> `~/.agents/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`
-- `skills/` -> `~/.agents/skills`
+- `skills/*` and `manual/*.md` -> `~/.agents/skills` (plus `~/.claude/skills` and `~/.gemini/config/skills`)
 - `manual/` -> `~/.agents/manual`
 
 ```bash

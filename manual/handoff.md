@@ -1,3 +1,8 @@
+---
+name: handoff
+description: Write a timestamped handoff document in the OS temp directory so a fresh agent can continue the current conversation. Explicit-only: only use when explicitly invoked by the user.
+---
+
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
 Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.

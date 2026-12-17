@@ -51,6 +51,30 @@ link_path() {
   echo "Linked $dst -> $src"
 }
 
+sync_skills_dir() {
+  local dst="$1"
+  if [ -L "$dst" ]; then
+    rm -f "$dst"
+  fi
+  mkdir -p "$dst"
+
+  local skill_dir name
+  while IFS= read -r skill_dir; do
+    name="$(basename "$skill_dir")"
+    link_path "$skill_dir" "$dst/$name"
+  done < <(find "$REPO_DIR/skills" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
+
+  local manual_file
+  while IFS= read -r manual_file; do
+    name="$(basename "$manual_file" .md)"
+    if [ -L "$dst/$name" ]; then
+      rm -f "$dst/$name"
+    fi
+    mkdir -p "$dst/$name"
+    link_path "$manual_file" "$dst/$name/SKILL.md"
+  done < <(find "$REPO_DIR/manual" -maxdepth 1 -type f -name '*.md' | LC_ALL=C sort)
+}
+
 warn_legacy_antigravity_rules() {
   local legacy_paths=(
     "$HOME/.gemini/config/GEMINI.md"
@@ -95,9 +119,9 @@ link_path "$OUT_FILE" "$HOME/.gemini/GEMINI.md"
 link_path "$OUT_FILE" "$HOME/.claude/CLAUDE.md"
 link_path "$OUT_FILE" "$HOME/.copilot/copilot-instructions.md"
 
-link_path "$REPO_DIR/skills" "$HOME/.agents/skills"
-link_path "$REPO_DIR/skills" "$HOME/.claude/skills"
-link_path "$REPO_DIR/skills" "$HOME/.gemini/config/skills"
+sync_skills_dir "$HOME/.agents/skills"
+link_path "$HOME/.agents/skills" "$HOME/.claude/skills"
+link_path "$HOME/.agents/skills" "$HOME/.gemini/config/skills"
 link_path "$REPO_DIR/manual" "$HOME/.agents/manual"
 
 warn_legacy_antigravity_rules

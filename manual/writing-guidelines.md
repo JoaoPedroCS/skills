@@ -1,3 +1,8 @@
+---
+name: writing-guidelines
+description: Review documentation files for clarity, structure, voice, and technical accuracy against writing guidelines. Explicit-only: only use when explicitly invoked by the user.
+---
+
 # Writing Guidelines
 
 > Scope note: Ignore Vercel-specific MDX/brand rules, $ARGUMENTS, and editor-specific callouts below unless writing for Vercel docs.
