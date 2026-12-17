@@ -17,7 +17,7 @@ A 3-layer agent-skills repository designed for low baseline token spend, strict 
 | 3. Build | `skills/build` | Isolate work on a branch/worktree, implement inline or via fresh subagents for independent goals |
 | 4. Verify | `skills/verify` | Prove work passes with fresh command output in the current turn; load systematic debugging only on failure |
 | 5. Review | `skills/review` | Audit only `git diff <base>...HEAD` (report-first Must-fix vs. Optional) for slop, comments, and real performance waste |
-| 6. Ship | `skills/ship` | Apply confirmed fixes, re-verify once after the final edit, integrate the branch, and write a human-first summary |
+| 6. Ship | `skills/ship` | Apply confirmed fixes, fold lasting notes and delete finished workflow docs, re-verify once after the final edit, integrate the branch, and write a human-first summary |
 
 ## Sync & Install
 

@@ -8,7 +8,7 @@ Bootstrap a project repository for the global `Define -> Plan -> Build -> Verify
 - Never overwrite an existing `AGENTS.md`, `CLAUDE.md`, or `docs/` directory; propose a minimal diff instead.
 - Never duplicate global style or workflow rules into the project `AGENTS.md` (they already live in `~/.agents/AGENTS.md` and global skills).
 - Never create `README.md` or template files inside `docs/workflow/` unless asked.
-- Never create `build/`, `verify/`, `ship/`, or upfront `archive/` subfolders inside `docs/workflow/` (Build lives in Git commits/branches, Verify in fresh test/CI output, Ship in PR descriptions/tags; create `archive/` later only when `plans/` or `reviews/` gets cluttered).
+- Never create `build/`, `verify/`, `ship/`, or `archive/` subfolders inside `docs/workflow/` (Build lives in Git commits/branches, Verify in fresh test/CI output, Ship in PR descriptions/tags, and Git history is the archive after Ship deletes completed plan/review files).
 
 ## Process
 
@@ -24,8 +24,8 @@ Read existing `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/`, package manifests,
 Create three core folders:
 
 - `docs/workflow/define/.gitkeep` - New ideas and specs (`YYYY-MM-DD-<slug>.md`): What & Why, goals, non-goals, acceptance criteria, and an "As built" note added on Ship.
-- `docs/workflow/plans/.gitkeep` - Multiple, alternate, or versioned plans (`YYYY-MM-DD-<slug>-v1.md`, `-v2.md`): include `Status: draft | active | superseded | done` near the top so agents never execute an outdated plan.
-- `docs/workflow/reviews/.gitkeep` - Final diff, PR, or codebase review reports (`YYYY-MM-DD-<slug>-review.md`, `pr-<n>.md`, or `release-<ver>.md`).
+- `docs/workflow/plans/.gitkeep` - Active or alternate plans (`YYYY-MM-DD-<slug>-v1.md`, `-v2.md`): include `Status: draft | active | superseded | done` near the top so agents never execute an outdated plan. On Ship (before merging), fold any lasting details into durable docs and delete `done` or `superseded` plan files for the shipped work.
+- `docs/workflow/reviews/.gitkeep` - Diff, PR, or codebase review reports (`YYYY-MM-DD-<slug>-review.md`, `pr-<n>.md`, or `release-<ver>.md`). On Ship (before merging), fold any lasting notes into durable docs or the PR summary and delete resolved feature review files.
 
 Ask if the user also wants optional `docs/workflow/adr/.gitkeep` for lasting technical decisions (`0001-<slug>.md`).
 
@@ -41,7 +41,7 @@ Keep it under 50 lines with five sections built strictly from verified repo fact
   - `Workflow: Uses the 6-stage Define -> Plan -> Build -> Verify -> Review -> Ship loop.`
   - Plain bullets for `docs/workflow/define/`, `docs/workflow/plans/`, and `docs/workflow/reviews/` (plus `docs/workflow/adr/` if enabled, or existing equivalent paths found in Step 1).
   - `Do not preload these folders; open only the specific file relevant to the current task or area.`
-  - `For plans, check the Status line and ignore superseded plans unless asked.`
+  - `For plans, check the Status line and ignore superseded plans unless asked. On Ship (before merging), fold lasting details into durable docs and delete done/superseded plans and resolved review files for the shipped work.`
 
 If `CLAUDE.md` does not exist, recommend a 1-line `CLAUDE.md` containing `@AGENTS.md` as the default so Claude Code stays in sync with zero duplication (use a symlink only if explicitly requested, since symlinks break on Windows/WSL or when `core.symlinks` is `false`).
 

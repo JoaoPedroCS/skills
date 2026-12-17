@@ -33,4 +33,4 @@ When the 6-stage workflow applies, follow it in order without skipping gates:
 3. **Build** (`skills/build`): Isolate work on a dedicated branch or worktree, implement goals cleanly, and keep edits scoped.
 4. **Verify** (`skills/verify`): Run tests, typecheck, lint, and build fresh in the current turn; debug systematically if anything fails.
 5. **Review** (`skills/review`): Audit only `git diff <base>...HEAD` and directly impacted code; report prioritized Must-fix vs. Optional findings before editing.
-6. **Ship** (`skills/ship`): Apply confirmed fixes, re-run Verify once after the last edit, integrate the branch, and write a concise human-first summary.
+6. **Ship** (`skills/ship`): Apply confirmed fixes, fold lasting notes into durable docs and delete finished plan/review files, re-run Verify once after the last edit, integrate the branch, and write a concise human-first summary.

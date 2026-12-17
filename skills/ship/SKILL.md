@@ -1,24 +1,29 @@
 ---
 name: ship
-description: Apply confirmed Review fixes, re-verify once after the final edit, integrate the branch, and write a human-first PR or branch summary. Use when ready to finalize and ship. Do NOT use for scoping (define), planning (plan), coding (build), initial checks (verify), or auditing (review).
+description: Apply confirmed Review fixes, fold lasting notes into durable docs and delete finished workflow docs, re-verify once after the final edit, integrate the branch, and write a human-first PR or branch summary. Use when ready to finalize and ship. Do NOT use for scoping (define), planning (plan), coding (build), initial checks (verify), or auditing (review).
 ---
 
 # Ship
 
-Finalize confirmed review fixes, prove the final tree is green, integrate the branch, and summarize the work clearly.
+Finalize confirmed review fixes, clean up and reset finished workflow docs, prove the final tree is green, integrate the branch, and summarize the work clearly.
 
 ## Goals
 
 - Apply only the confirmed fixes from Review with minimal, focused edits.
+- Fold lasting context from finished plans and reviews into durable docs, then delete completed (`Status: done`) or superseded plan files and resolved review files before merging so the repo resets cleanly for the next cycle.
 - Re-run Verify **once after the final edit** so verification proof matches the exact shipped commit.
 - Integrate the branch safely and deliver a concise, human-first PR or branch summary.
 
 ## Process
 
 1. **Apply confirmed fixes.** Implement only the Review items the user approved. Do not sneak in unrelated refactors.
-2. **Final verification pass.** Run the full Verify suite once after the last edit. If anything fails, stop and fix before integrating—never integrate a red or unverified tree.
-3. **Integrate the branch.** Read [references/finishing-branch.md](references/finishing-branch.md) to detect worktree/branch state, confirm the base branch, present integration options (merge locally, push + PR, or keep as-is), and clean up safely without deleting uncommitted files.
-4. **Write the branch/PR summary.** Read [references/human-writing.md](references/human-writing.md) and write a direct, natural summary covering:
+2. **Clean and reset workflow docs.** Before finalizing the commit to merge or open a PR, clean up transient workflow artifacts for the shipped work (when the repo uses `docs/workflow/` or equivalent):
+   - **Fold lasting context:** Move anything worth keeping from the finished plan or review into durable docs where it belongs (such as an `As Built` note in `docs/workflow/define/`, an ADR in `docs/workflow/adr/`, or the repo's living docs like scope docs, feature/test maps, or `README.md`).
+   - **Delete finished transient files:** Delete plans marked `Status: done` or `superseded` for the shipped work and resolved feature review reports so `plans/` and `reviews/` stay clean and hold only active work. Keep `.gitkeep` files intact; git history preserves deleted tracked files. If a candidate file is untracked/uncommitted, confirm with the user before deleting it.
+   - **Stay scoped:** Do not touch unrelated active/draft plans or other features' workflow files.
+3. **Final verification pass.** Run the full Verify suite once after the last edit (including doc cleanup). If anything fails, stop and fix before integrating; never integrate a red or unverified tree.
+4. **Integrate the branch.** Read [references/finishing-branch.md](references/finishing-branch.md) to detect worktree/branch state, confirm the base branch, present integration options (merge locally, push + PR, or keep as-is), and clean up safely without deleting uncommitted files.
+5. **Write the branch/PR summary.** Read [references/human-writing.md](references/human-writing.md) and write a direct, natural summary covering:
    - **What & Why:** Concrete problem and outcome in plain English.
    - **Changes & Trade-offs:** Grouped by vertical goal, naming key decisions or deferred items.
    - **Verification Proof:** Exact commands run on the final tree and their observed results.
