@@ -37,7 +37,7 @@ For each vertical goal:
   1. Write failing test for `<behavior>` asserting `<exact spec values>`.
   2. Run `<exact test command>` and confirm it fails for the expected reason.
   3. Implement `<signature>` in `<file>` (state approach only where signature + test leave a choice).
-  4. Run `<exact verification commands>` (tests, typecheck, lint) and confirm exit 0.
+  4. Run `<exact verification commands>` (tests, typecheck, lint). Confirm exit 0, execution of the target tests, and evidence for `<acceptance criteria>`.
 ```
 
 ## Self-Review Checklist

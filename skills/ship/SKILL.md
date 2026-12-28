@@ -16,12 +16,13 @@ Finalize confirmed review fixes, clean up and reset finished workflow docs, prov
 
 ## Process
 
-1. **Apply confirmed fixes.** Implement only the Review items the user approved. Do not sneak in unrelated refactors.
+1. **Apply confirmed fixes.** Implement only the Review items the user approved. Inspect the resulting diff for new failure paths, affected callers, and regressions in sibling entrypoints before closing each finding.
+   - Compare the final behavior and any default changes with the originally approved criteria before cleaning up docs. Preserve the evidence and any explicit user-approved exceptions. A rewritten spec alone cannot waive a requirement.
 2. **Clean and reset workflow docs.** Before finalizing the commit to merge or open a PR, clean up transient workflow artifacts for the shipped work (when the repo uses `docs/workflow/` or equivalent):
    - **Fold lasting context:** Move anything worth keeping from the finished plan or review into durable docs where it belongs (such as an `As Built` note in `docs/workflow/define/`, an ADR in `docs/workflow/adr/`, or the repo's living docs like scope docs, feature/test maps, or `README.md`).
    - **Delete finished transient files:** Delete plans marked `Status: done` or `superseded` for the shipped work and resolved feature review reports so `plans/` and `reviews/` stay clean and hold only active work. Keep `.gitkeep` files intact; git history preserves deleted tracked files. If a candidate file is untracked/uncommitted, confirm with the user before deleting it.
    - **Stay scoped:** Do not touch unrelated active/draft plans or other features' workflow files.
-3. **Final verification pass.** Run the full Verify suite once after the last edit (including doc cleanup). If anything fails, stop and fix before integrating; never integrate a red or unverified tree.
+3. **Final verification pass.** Run the full Verify suite once after the last edit, including doc cleanup. Block integration on failed checks, missing evidence, or unmet criteria for the proposed release. If only rollout remains unproven, keep the previous default and verify the approved opt-in scope.
 4. **Integrate the branch.** Read [references/finishing-branch.md](references/finishing-branch.md) to detect worktree/branch state, confirm the base branch, present integration options (merge locally, push + PR, or keep as-is), and clean up safely without deleting uncommitted files.
 5. **Write the branch/PR summary.** Read [references/human-writing.md](references/human-writing.md) and write a direct, natural summary covering:
    - **What & Why:** Concrete problem and outcome in plain English.

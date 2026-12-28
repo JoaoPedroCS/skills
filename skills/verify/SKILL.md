@@ -15,13 +15,14 @@ Never rely on earlier runs, partial checks, subagent claims, or phrases like "sh
 
 ## Gate Process
 
-1. **Identify checks:** Determine the repo's relevant commands for tests, typecheck, lint, and build (plus any verification commands named in the plan).
-2. **Run fresh:** Execute each full command in the current turn.
-3. **Read full output:** Check exit codes, failure counts, and warnings—do not skim or extrapolate.
-4. **Check Define's goals:** Verify each acceptance criterion from Define against the actual behavior and diff, not just green tests.
-5. **Report objectively:**
-   - **All green:** State exact commands run, exit status/counts, and confirm every Define goal is met. Proceed to Review.
-   - **Any failure:** Do NOT guess a quick fix. Read [references/systematic-debugging.md](references/systematic-debugging.md) immediately, find the root cause, fix it cleanly, and re-run the full gate from step 2.
+1. **Identify checks.** Use the repo's tests, typecheck, lint, build, and any checks named in the plan. For optimized or alternate paths, caches, fallback, or packaging changes, read [references/execution-and-parity.md](references/execution-and-parity.md).
+2. **Run fresh.** Execute each full command in the current turn. Confirm the target tests ran against the intended implementation. Investigate skips, deselections, and unexpected fallback that could leave changed behavior untested.
+   - For atomic operations, inject failures at different points, including after mutation. Assert the promised error and compare all protected state before and after the call, including retained references where relevant.
+3. **Read the results.** Check exit codes, counts, and warnings. Resolve new warnings and distinguish pre-existing ones using baseline evidence. Preserve the repo's quality gates.
+4. **Compare against the original approval.** Match each criterion to evidence. Check the approved spec or conversation for removed or weakened conditions. Record explicit user-approved changes or exceptions separately. Keep the existing default if its rollout criteria remain unmet or inconclusive.
+5. **Report the outcome.** Give exact commands, exit status, counts, and evidence for the claims. Proceed to Review only when all required checks and applicable criteria pass.
+   - For a failed check, read [references/systematic-debugging.md](references/systematic-debugging.md), find the cause, fix it within scope, and repeat from step 2.
+   - For missing or inconclusive evidence, run the missing check if possible. Otherwise name the unverified claim and what prevents verification.
 
 ## Boundaries
 

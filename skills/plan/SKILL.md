@@ -16,6 +16,9 @@ Convert a confirmed spec into an actionable, token-efficient implementation plan
 ## Process
 
 1. **Inspect the codebase first.** Read the relevant files, types, tests, and conventions. Never guess paths or symbol names.
+   - For shared behavior, trace callers and list the entrypoints that read, validate, preview, commit, or reset the affected state. Map each shared rule and intentional difference to a test.
+   - For atomic changes, identify who owns staging, commit, rollback, and cleanup across layers. For deferred work, list what can change between creation and use and where each consumer checks freshness.
+   - When implementations must agree, plan common inputs and expected results, including error behavior, conversions, and numeric limits where relevant.
 2. **Slice into vertical goals.** Read [references/to-tickets.md](references/to-tickets.md) to break the spec into vertical tracer-bullet goals with explicit dependency order (or expand-contract batches for wide refactors).
 3. **Detail exact targets and checks.** Read [references/writing-plans.md](references/writing-plans.md) to specify exact files to create/modify, key interfaces/contracts, failure modes to test, and exact verification commands per goal.
 4. **Self-review the plan.** Check spec coverage, symbol consistency across goals, and proportion (the plan must state decisions, not transcribe the full implementation).

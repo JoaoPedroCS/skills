@@ -1,6 +1,6 @@
 ---
 name: review
-description: Audit git diff <base>...HEAD for slop, useless comments, bugs, and real performance waste, reporting Must-fix vs. Optional findings first. Use after Verify passes and before Ship. Do NOT use for scoping (define), planning (plan), coding (build), verification (verify), or merging (ship).
+description: Audit the branch diff for correctness, regressions, style, and measurable performance waste. Report Must-fix and Optional findings before editing. Use after Verify passes and before Ship. Do NOT use for scoping (define), planning (plan), coding (build), verification (verify), or merging (ship).
 ---
 
 # Review
@@ -18,11 +18,12 @@ Audit **ONLY** `git diff <base>...HEAD` (plus uncommitted changes if any) and co
 
 ## Audit Passes
 
-Inspect the diff against these references:
-
-1. **AI code slop & local style:** Read [references/deslop.md](references/deslop.md) to catch abnormal defensive checks, `any` casts, deep nesting, and style mismatches.
-2. **Comment & suppression hygiene:** Read [references/no-comments.md](references/no-comments.md) to enforce the 5-exception rule and flag workaround comments or unsafe lint/type suppressions.
-3. **Performance & confidence rigor:** Read [references/performance-and-rigor.md](references/performance-and-rigor.md) to flag verifiable performance waste and gate findings by severity and confidence.
+1. **Correctness.** Trace each changed rule through affected callers and sibling entrypoints. Check that tests would catch a violation. On each fix round, inspect the new diff for regressions before closing findings.
+   - For API, conversion, persistence, or fallback changes, read [references/correctness-and-boundaries.md](references/correctness-and-boundaries.md).
+   - For shared mutable state, transactions, reentrant callbacks, caches, or deferred work, read [references/state-and-transactions.md](references/state-and-transactions.md).
+2. **Local style.** Read [references/deslop.md](references/deslop.md) to catch redundant checks, `any` casts, deep nesting, and style mismatches. Preserve checks required by the contract.
+3. **Comment and suppression hygiene.** Read [references/no-comments.md](references/no-comments.md) to enforce the 5-exception rule and flag workaround comments or unsafe lint/type suppressions.
+4. **Performance and confidence.** Read [references/performance-and-rigor.md](references/performance-and-rigor.md) to flag verifiable performance waste and grade findings by severity and confidence.
 
 ## Output Format
 
