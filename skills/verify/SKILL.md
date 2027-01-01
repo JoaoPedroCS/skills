@@ -17,6 +17,7 @@ Never rely on earlier runs, partial checks, subagent claims, or phrases like "sh
 
 1. **Identify checks.** Use the repo's tests, typecheck, lint, build, and any checks named in the plan. For optimized or alternate paths, caches, fallback, or packaging changes, read [references/execution-and-parity.md](references/execution-and-parity.md).
 2. **Run fresh.** Execute each full command in the current turn. Confirm the target tests ran against the intended implementation. Investigate skips, deselections, and unexpected fallback that could leave changed behavior untested.
+   - Never count OS-skipped tests or blocked live routes as passing. Confirm plan status, receipts, and test maps match HEAD.
    - For atomic operations, inject failures at different points, including after mutation. Assert the promised error and compare all protected state before and after the call, including retained references where relevant.
 3. **Read the results.** Check exit codes, counts, and warnings. Resolve new warnings and distinguish pre-existing ones using baseline evidence. Preserve the repo's quality gates.
 4. **Compare against the original approval.** Match each criterion to evidence. Check the approved spec or conversation for removed or weakened conditions. Record explicit user-approved changes or exceptions separately. Keep the existing default if its rollout criteria remain unmet or inconclusive.

@@ -17,6 +17,7 @@ Finalize confirmed review fixes, clean up and reset finished workflow docs, prov
 ## Process
 
 1. **Apply confirmed fixes.** Implement only the Review items the user approved. Inspect the resulting diff for new failure paths, affected callers, and regressions in sibling entrypoints before closing each finding.
+   - Check instance reuse/reset and default/fallback precedence on every fix. Promote classes needing 2+ rounds into a deterministic gate (type, AST rule, contract test) or file the exact rule and target.
    - Compare the final behavior and any default changes with the originally approved criteria before cleaning up docs. Preserve the evidence and any explicit user-approved exceptions. A rewritten spec alone cannot waive a requirement.
 2. **Clean and reset workflow docs.** Before finalizing the commit to merge or open a PR, clean up transient workflow artifacts for the shipped work (when the repo uses `docs/workflow/` or equivalent):
    - **Fold lasting context:** Move anything worth keeping from the finished plan or review into durable docs where it belongs (such as an `As Built` note in `docs/workflow/define/`, an ADR in `docs/workflow/adr/`, or the repo's living docs like scope docs, feature/test maps, or `README.md`).

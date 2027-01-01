@@ -21,8 +21,9 @@ Execute the approved plan cleanly in an isolated workspace without drifting beyo
    - **2+ independent goals:** Read [references/subagent-dispatch.md](references/subagent-dispatch.md) and dispatch a fresh subagent per independent goal with a tight brief.
 3. **Implement goal by goal.** Follow the plan's file targets, interfaces, and tests. Commit logically after each verified goal.
    - For a bug fix, identify the rule the code violated and enforce it across affected fields, branches, and sibling entrypoints. When a helper's assumptions or errors change, trace every caller.
+   - Close defect classes, not point sites: grep siblings; if a class recurs twice, unify the type/wrapper/state-machine or add an AST/contract gate instead of another local guard.
    - For atomic updates, stage fallible work before mutation where possible. Protect against callbacks that invalidate state. If using an undo log, record the old value before a setter can mutate it and raise.
-   - If a caller or test must rewrite private state to use an API, check the API contract. Fix the owning interface when in scope.
+   - If a caller or test must rewrite private state to use an API, check the API contract. Fix the owning interface when in scope. Never repair store/private state mid-flow in UI/E2E tests.
    - Check version-sensitive behavior against the installed runtime or SDK headers, types, or matching documentation. Limit fallback to the agreed failures and surface unexpected errors.
    - On measured hot paths, check for repeated validation, dispatch, and allocation across wrappers. Compare against the planned baseline.
 4. **Hand off to Verify.** Once all planned goals are implemented, move to Verify before claiming completion.

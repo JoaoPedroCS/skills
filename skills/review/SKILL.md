@@ -19,6 +19,8 @@ Audit **ONLY** `git diff <base>...HEAD` (plus uncommitted changes if any) and co
 ## Audit Passes
 
 1. **Correctness.** Trace each changed rule through affected callers and sibling entrypoints. Check that tests would catch a violation. On each fix round, inspect the new diff for regressions before closing findings.
+   - Sweep diff-exposed surfaces: input/paste/raw listeners, snapshot/restore paths, async continuations/timers, visibility-gated actions. Group by violated invariant with all sibling `file:line`; flag tautological or happy-path-only guard tests.
+   - Watch fix traps: component-lifetime refs on reopen, altered default/fallback precedence, leaked maps/timers, `void p.finally()`, optional provenance sidecars, ambient-state async writes, dual layout math, positional index mutations.
    - For API, conversion, persistence, or fallback changes, read [references/correctness-and-boundaries.md](references/correctness-and-boundaries.md).
    - For shared mutable state, transactions, reentrant callbacks, caches, or deferred work, read [references/state-and-transactions.md](references/state-and-transactions.md).
 2. **Local style.** Read [references/deslop.md](references/deslop.md) to catch redundant checks, `any` casts, deep nesting, and style mismatches. Preserve checks required by the contract.
@@ -26,6 +28,8 @@ Audit **ONLY** `git diff <base>...HEAD` (plus uncommitted changes if any) and co
 4. **Performance and confidence.** Read [references/performance-and-rigor.md](references/performance-and-rigor.md) to flag verifiable performance waste and grade findings by severity and confidence.
 
 ## Output Format
+
+For Round 2+, start with: `still-failing | regressions | missed siblings | new independent` (missed siblings > 0 -> require shared primitive/gate).
 
 Group findings strictly into:
 - **Must-fix:** Correctness bugs, broken contracts, unsafe suppressions, spaghetti/slop hurting maintainability, or verifiable hot-path performance issues (`file:line`, concrete cause, minimal fix).
