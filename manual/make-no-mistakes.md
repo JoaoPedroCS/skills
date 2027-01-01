@@ -1,9 +1,9 @@
 ---
-name: retro
+name: make-no-mistakes
 description: Only use when explicitly invoked by the user or cited by name. Read-only root-cause retrospective over a branch/PR's bugs and review rounds, outputting defect classification, deterministic repo gates, and terse skill updates.
 ---
 
-# Retro
+# Make No Mistakes
 
 Read-only root-cause audit of why bugs appeared, why review rounds didn't converge, and how to make the codebase catch them automatically. Do not edit files or commit unless asked afterward.
 
