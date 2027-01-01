@@ -1,11 +1,11 @@
 ---
 name: make-no-mistakes
-description: Only use when explicitly invoked by the user or cited by name. Read-only root-cause retrospective over a branch/PR's bugs and review rounds, outputting defect classification, deterministic repo gates, and terse skill updates.
+description: Only use when explicitly invoked by the user or cited by name. Read-only root-cause retrospective over a branch/PR's bugs and review rounds that writes a recommendation/plan .md file (deterministic gates + skill/process fixes) for human approval.
 ---
 
 # Make No Mistakes
 
-Read-only root-cause audit of why bugs appeared, why review rounds didn't converge, and how to make the codebase catch them automatically. Do not edit files or commit unless asked afterward.
+Read-only root-cause audit of why bugs appeared, why review rounds didn't converge, and how to prevent them. Never edit source code, guardrails, tests, or skills—only write the plan/recommendation `.md` file and wait for human approval.
 
 ## Model Routing
 
@@ -35,3 +35,10 @@ Read-only root-cause audit of why bugs appeared, why review rounds didn't conver
    - Flag escape hatches (self-overridable checks, weak substring tests, count-only gates) and false-positive traps.
 4. **Part 2 — Terse skill updates (secondary)** — only what compilers/ASTs cannot enforce (scope slicing, invariants, sibling exhaustion, test honesty, review scorecard). Output keyword-dense, low-token lines; no verbose prose.
 5. **Summary verdict** — real progress vs spinning, plus the top 3 concrete next actions.
+
+## Deliverable (plan only)
+
+- Write one `.md` recommendation/plan file: `docs/workflow/plans/YYYY-MM-DD-make-no-mistakes-<slug>.md` (if the repo has `docs/workflow/plans/`), otherwise a timestamped `.md` file in `$TMPDIR`.
+- Include: problems found, why they happened, suggested deterministic repo fixes, non-code fixes code alone cannot cover (skills/workflow/prompts), and explicit open decisions.
+- Stop and wait for human approval before modifying any code, guardrail, test, or skill.
+- In chat, link the file and summarize only the top takeaways.
